@@ -8,3 +8,36 @@ body {
   background-color: #ffffff;
   color: #171717;
 }
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 90px;
+}
+
+::selection {
+  background-color: #2563eb;
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (max-width: 768px) {
+  .hero,
+  .about,
+  .skills,
+  .projects,
+  .experience,
+  .contact {
+    padding: 50px 5%;
+  }
+
+  .project-card,
+  .experience-card {
+    padding: 20px;
+  }
+}

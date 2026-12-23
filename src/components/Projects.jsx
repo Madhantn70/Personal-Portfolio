@@ -1,4 +1,6 @@
 import ProjectCard from './ProjectCard.jsx'
+import aquaFeedImage from '../assets/aquafeed.png'
+import maddyCafeImage from '../assets/Maddy-cafe.png'
 import './Projects.css'
 
 function Projects() {
@@ -6,22 +8,29 @@ function Projects() {
   const projects = [
     {
       id: 1,
-      name: "AquaFeed - Fisheries Feed Management System",
-      description: "Developed a full-stack web application for managing fisheries feed inventory, tracking consumption and monitoring low-stock items.",
+      name: "AquaFeed",
+      description: "A full-stack fisheries feed management system for tracking feed inventory, consumption and low-stock items.",
       technologies: [
-        "HTML", "CSS", "JavaScript",
-        "Python", "Flask", "MySQL",
-        "REST API", "Vercel", "Render"
-      ]
+        "HTML", "CSS", "JavaScript", "Python",
+        "Flask", "MySQL", "REST API", "Vercel", "Render"
+      ],
+      image: aquaFeedImage,
+      liveUrl: "https://aquafeed-front.vercel.app/",
+      githubUrl: "https://github.com/Madhantn70/fisheries-feed-api",
+      githubLabel: "Backend Code"
     },
     {
       id: 2,
-      name: "Maddy Cricket Cafe Platform",
-      description: "Developed a cricket-themed food ordering website with Supabase integration for data management and user-related functionalities.",
+      name: "Maddy Cricket Cafe",
+      description: "A cricket-themed food ordering website with Supabase integration for data management and user-related functionalities.",
       technologies: [
         "HTML", "CSS", "JavaScript",
         "Supabase", "Vercel", "Render"
-      ]
+      ],
+      image: maddyCafeImage,
+      liveUrl: "https://maddy-cricket-cafe.vercel.app/",
+      githubUrl: "https://github.com/Madhantn70/Maddy-Cricket-Cafe",
+      githubLabel: "Source Code"
     }
   ]
 
@@ -38,6 +47,10 @@ function Projects() {
             name={project.name}
             description={project.description}
             technologies={project.technologies}
+            image={project.image}
+            liveUrl={project.liveUrl}
+            githubUrl={project.githubUrl}
+            githubLabel={project.githubLabel}
           />
         ))}
 
