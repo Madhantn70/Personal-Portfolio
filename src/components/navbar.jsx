@@ -121,7 +121,7 @@ function Navbar() {
           className="navbar-logo"
           onClick={() => handleNavigation('#home')}
         >
-          madhan<span>.</span>
+          Madhan <span>T N</span>
         </a>
 
         {/* Desktop Navigation */}

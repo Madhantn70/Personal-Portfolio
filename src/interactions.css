@@ -1,0 +1,119 @@
+
+/* =====================================
+   GLOBAL RESPONSIVE INTERACTION SYSTEM
+===================================== */
+
+/* Touch optimization */
+
+@media (hover: none) and (pointer: coarse) {
+
+  /* Remove default browser tap highlight */
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Global button feedback */
+
+  button:not(:disabled):active {
+    filter: brightness(1.2);
+  }
+
+  /* Global link feedback */
+
+  a:active {
+    color: var(--accent-secondary);
+  }
+
+  /* Interactive cards */
+
+  .info-card:active,
+  .skill-card:active,
+  .project-card:active,
+  .experience-card:active,
+  .contact-social-card:active,
+  .footer-social-link:active {
+
+    border-color: var(--accent-primary);
+
+    box-shadow:
+      0 0 24px rgba(129, 140, 248, 0.2);
+  }
+
+  /* Skill icon animation */
+
+  .skill-card:active .skill-icon {
+    transform: scale(1.1);
+  }
+
+  /* Skill-specific glow */
+
+  .skill-card:active {
+    border-color: var(--skill-color);
+
+    box-shadow:
+      0 0 25px color-mix(
+        in srgb,
+        var(--skill-color) 20%,
+        transparent
+      );
+  }
+
+  /* Project-specific glow */
+
+  .project-card:active {
+    border-color: var(--project-accent);
+  }
+
+  /* Contact icons */
+
+  .contact-social-card:active
+  .contact-social-icon {
+    color: var(--accent-secondary);
+  }
+
+  /* Footer icons */
+
+  .footer-social-link:active,
+  .footer-back-top:active,
+  .contact-copy-btn:active {
+
+    background: rgba(129, 140, 248, 0.18);
+
+    color: var(--accent-secondary);
+
+    border-color: var(--accent-primary);
+  }
+
+  /* Quick navigation */
+
+  .footer-navigation a:active {
+    color: var(--accent-secondary);
+  }
+}
+
+
+/* =====================================
+   KEYBOARD ACCESSIBILITY
+===================================== */
+
+a:focus-visible,
+button:focus-visible {
+
+  outline: 2px solid var(--accent-secondary);
+
+  outline-offset: 4px;
+}
+
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .skill-card:active .skill-icon {
+    transform: none;
+  }
+}
