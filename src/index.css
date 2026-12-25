@@ -1,24 +1,146 @@
-* {
+/* ==============================
+   1. GLOBAL DESIGN TOKENS
+================================= */
+
+:root {
+  /* Background colours */
+  --bg-primary: #080b12;
+  --bg-secondary: #0d111c;
+  --bg-card: #111827;
+
+  /* Text colours */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Accent colours */
+  --accent-primary: #818cf8;
+  --accent-secondary: #22d3ee;
+
+  /* Status colours */
+  --success: #4ade80;
+  --error: #f87171;
+
+  /* Border colours */
+  --border-color: #232b3d;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #818cf8,
+    #22d3ee
+  );
+
+  /* Typography */
+  --font-body: 'Inter', Arial, sans-serif;
+  --font-heading: 'Space Grotesk', Arial, sans-serif;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+
+  /* Layout */
+  --container-width: 1200px;
+}
+
+
+/* ==============================
+   2. GLOBAL RESET
+================================= */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #ffffff;
-  color: #171717;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
 }
-html {
-  scroll-behavior: smooth;
+
+
+/* ==============================
+   3. TYPOGRAPHY
+================================= */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
 }
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+
+/* ==============================
+   4. SECTION NAVIGATION
+================================= */
 
 section {
   scroll-margin-top: 90px;
 }
 
+
+/* ==============================
+   5. TEXT SELECTION
+================================= */
+
 ::selection {
-  background-color: #2563eb;
-  color: white;
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+
+/* ==============================
+   6. CUSTOM SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+
+/* ==============================
+   7. ACCESSIBILITY
+================================= */
+
+:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -26,6 +148,12 @@ section {
     scroll-behavior: auto;
   }
 }
+
+
+/* ==============================
+   8. MOBILE RESPONSIVENESS
+================================= */
+
 @media (max-width: 768px) {
   .hero,
   .about,

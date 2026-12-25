@@ -1,53 +1,492 @@
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
 .about {
-  padding: 80px 8%;
-  background-color: #fafafa;
+  position: relative;
+  padding: 110px 8%;
+  background: var(--bg-primary, #080b12);
+  color: var(--text-primary, #f8fafc);
+  overflow: hidden;
 }
 
-.about h2 {
-  font-size: 36px;
-  margin-top: 0;
-  margin-bottom: 24px;
+.about-container {
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
-.about-description {
-  max-width: 800px;
-  color: #525252;
-  font-size: 18px;
-  line-height: 1.8;
+/* Section heading */
+
+.about-header {
+  margin-bottom: 48px;
 }
+
+.about-section-label {
+  color: #818cf8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin: 0 0 16px;
+}
+
+.about-header h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 5vw, 64px);
+  letter-spacing: -2px;
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+
+.about-header h2 span {
+  background: linear-gradient(135deg, #818cf8, #22d3ee);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.about-subtitle {
+  color: #94a3b8;
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================
+   BENTO GRID
+========================= */
 
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 32px;
 }
 
-.info-card {
-  background-color: white;
-  border: 1px solid #e5e5e5;
-  padding: 24px;
-  border-radius: 8px;
+.about-intro-card,
+.about-learning-card {
+  grid-column: span 2;
 }
 
-.info-card p {
-  color: #737373;
+/* =========================
+   REUSABLE INFO CARD
+========================= */
+
+.about .info-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  min-width: 0;
+  min-height: 240px;
+  padding: 30px;
+
+  background: linear-gradient(
+    145deg,
+    #141a29,
+    #0d111c
+  );
+
+  border: 1px solid #252d40;
+  border-radius: 22px;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  overflow: hidden;
+}
+
+.about .info-card:hover {
+  border-color: #6366f1;
+
+  box-shadow:
+    0 0 30px rgba(99, 102, 241, 0.09),
+    0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.info-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  background: rgba(129, 140, 248, 0.1);
+  border: 1px solid rgba(129, 140, 248, 0.18);
+  border-radius: 14px;
+
+  color: #818cf8;
+  margin-bottom: 5px;
+}
+
+.about .info-card-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #94a3b8;
   margin: 0;
-  font-size: 14px;
 }
 
-.info-card h3 {
-  margin: 10px 0;
+.about .info-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 2.3vw, 29px);
+  line-height: 1.3;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.about .info-card-description {
+  font-size: 15px;
+  color: #94a3b8;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* =========================
+   INDIVIDUAL CARDS
+========================= */
+
+.about .about-intro-card {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(99, 102, 241, 0.13),
+      transparent 65%
+    ),
+    #111622;
+}
+
+.about .about-education-card {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(129, 140, 248, 0.16),
+      transparent 70%
+    ),
+    #111622;
+}
+
+.about-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #94a3b8;
+  font-size: 13px;
+  margin: auto 0 0;
+  padding-top: 12px;
+}
+
+.about-location svg {
+  color: #22d3ee;
+  flex-shrink: 0;
+}
+
+.about-year {
+  display: inline-block;
+  padding: 8px 13px;
+
+  background: rgba(129, 140, 248, 0.08);
+  border: 1px solid rgba(129, 140, 248, 0.15);
+  border-radius: 8px;
+
+  color: #a5b4fc;
+  font-size: 13px;
+  margin-top: auto;
+}
+
+.about-experience-card .info-card-icon,
+.about-learning-card .info-card-icon {
+  color: #22d3ee;
+  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(34, 211, 238, 0.15);
+}
+
+/* Technology tags */
+
+.about-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0;
+}
+
+.about-tech-list span {
+  padding: 9px 16px;
+
+  background: rgba(129, 140, 248, 0.08);
+  border: 1px solid rgba(129, 140, 248, 0.18);
+  border-radius: 9px;
+
+  color: #c7d2fe;
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.about-tech-list span:hover {
+  background: rgba(129, 140, 248, 0.18);
+  border-color: #818cf8;
+}
+
+.about-learning-text {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #94a3b8;
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.about-learning-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+
+  background: #22d3ee;
+  border-radius: 50%;
+
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+}
+
+/* =========================
+   ACHIEVEMENTS
+========================= */
+
+.about-achievement-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 50px 0 22px;
+}
+
+.about-achievement-heading svg {
+  color: #fbbf24;
+  flex-shrink: 0;
+}
+
+.about-achievement-heading h3 {
+  color: #f8fafc;
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.about-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.about .about-achievement-card {
+  min-height: 235px;
+}
+
+.about-achievement-card .info-card-icon {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+  border-color: rgba(251, 191, 36, 0.15);
+}
+
+.about .about-achievement-card:hover {
+  border-color: rgba(251, 191, 36, 0.45);
+
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.06);
+}
+
+.about-prize {
+  display: inline-flex;
+  align-items: center;
+
+  color: #fcd34d;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  border-radius: 8px;
+
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+/* =========================
+   AVAILABILITY
+========================= */
+
+.about-availability {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  margin-top: 28px;
+  padding: 28px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.07),
+    rgba(34, 211, 238, 0.03)
+  );
+
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 20px;
+}
+
+.about-availability-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.about-availability-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+
+  background: rgba(34, 197, 94, 0.1);
+  border-radius: 15px;
+  color: #4ade80;
+}
+
+.about-availability h3 {
+  color: #f8fafc;
   font-size: 20px;
+  margin: 0 0 8px;
 }
 
-.info-card span {
+.about-availability p {
+  color: #94a3b8;
   font-size: 14px;
-  color: #525252;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.about-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 22px;
+
+  background: linear-gradient(135deg, #818cf8, #22d3ee);
+  color: #080b12;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about-contact-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(34, 211, 238, 0.2);
+}
+
+.about-contact-btn:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 5px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+  .about {
+    padding: 80px 6%;
+  }
+
+  .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-intro-card,
+  .about-learning-card {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 600px) {
-  .about-grid {
-    grid-template-columns: 1fr;
+
+  .about {
+    padding: 65px 5%;
+  }
+
+  .about-header {
+    margin-bottom: 30px;
+  }
+
+  .about-grid,
+  .about-achievements-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .about-intro-card,
+  .about-learning-card {
+    grid-column: span 1;
+  }
+
+  .about .info-card {
+    padding: 24px;
+    min-height: auto;
+    border-radius: 18px;
+  }
+
+  .about-achievement-heading {
+    margin-top: 36px;
+  }
+
+  .about-achievement-heading h3 {
+    font-size: 18px;
+  }
+
+  .about-availability {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px;
+  }
+
+  .about-availability-content {
+    align-items: flex-start;
+  }
+
+  .about-availability h3 {
+    font-size: 18px;
+  }
+
+  .about-contact-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .about .info-card,
+  .about-tech-list span,
+  .about-contact-btn {
+    transition: none;
+  }
+
+  .about-contact-btn:hover {
+    transform: none;
   }
 }
