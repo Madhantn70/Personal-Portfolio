@@ -114,7 +114,11 @@ function SkillCard({
         }
       >
         <div className="skill-icon">
-          <Icon size={36} />
+          <Icon
+  size={36}
+  aria-hidden="true"
+  focusable="false"
+/>
         </div>
 
         <h4>{name}</h4>

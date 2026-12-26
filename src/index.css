@@ -32,8 +32,8 @@
   );
 
   /* Typography */
-  --font-body: 'Inter', Arial, sans-serif;
-  --font-heading: 'Space Grotesk', Arial, sans-serif;
+ --font-body: 'Inter Variable', Arial, sans-serif;
+--font-heading: 'Space Grotesk Variable', Arial, sans-serif;
 
   /* Border radius */
   --radius-sm: 8px;
@@ -168,4 +168,37 @@ section {
   .experience-card {
     padding: 20px;
   }
+}
+
+/* Accessibility: Skip navigation link */
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+
+  padding: 12px 20px;
+
+  background: #22d3ee;
+  color: #080b12;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  border-radius: 8px;
+
+  transform: translateY(-200%);
+
+  z-index: 10000;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid #f8fafc;
+  outline-offset: 4px;
+}
+
+#main-content {
+  scroll-margin-top: 90px;
 }

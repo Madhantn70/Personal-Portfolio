@@ -62,7 +62,7 @@ async function handleCopyEmail() {
       setCopied(false)
     }, 2000)
 
-  } catch (error) {
+  } catch  {
     setCopyError(true)
   }
 }
@@ -169,7 +169,7 @@ async function handleCopyEmail() {
         })
       }
 
-    } catch (error) {
+    } catch  {
 
       setStatus({
         type: 'error',

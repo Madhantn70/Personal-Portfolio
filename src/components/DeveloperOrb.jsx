@@ -1,9 +1,24 @@
 
-import { useRef, useMemo } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { Float, MeshDistortMaterial } from '@react-three/drei'
-import { motion, useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
+
+import {
+  Canvas,
+  useFrame
+} from '@react-three/fiber'
+
+import {
+  Float,
+  MeshDistortMaterial
+} from '@react-three/drei'
+
+import {
+  motion,
+  useReducedMotion,
+  useInView
+} from 'motion/react'
+
 import { Code2 } from 'lucide-react'
+
 import './DeveloperOrb.css'
 
 
@@ -17,14 +32,46 @@ const technologies = [
 ]
 
 
+// Deterministic particle generation
+
+function createParticlePositions(count) {
+
+  const points = new Float32Array(count * 3)
+
+  let seed = 42
+
+  for (let i = 0; i < points.length; i++) {
+
+    seed = (
+      Math.imul(1664525, seed) + 1013904223
+    ) >>> 0
+
+    const random = seed / 4294967296
+
+    points[i] = (random - 0.5) * 7
+
+  }
+
+  return points
+}
+
+
+// Generate particles once at module level
+
+const particlePositions = createParticlePositions(90)
+
+
 // 3D orbital ring
 
 function OrbitRing({ rotation, color, radius }) {
 
   return (
+
     <mesh rotation={rotation}>
 
-      <torusGeometry args={[radius, 0.009, 8, 128]} />
+      <torusGeometry
+        args={[radius, 0.009, 8, 96]}
+      />
 
       <meshBasicMaterial
         color={color}
@@ -33,6 +80,7 @@ function OrbitRing({ rotation, color, radius }) {
       />
 
     </mesh>
+
   )
 }
 
@@ -41,26 +89,17 @@ function OrbitRing({ rotation, color, radius }) {
 
 function Particles() {
 
-  const positions = useMemo(() => {
-
-    const points = new Float32Array(90 * 3)
-
-    for (let i = 0; i < points.length; i++) {
-      points[i] = (Math.random() - 0.5) * 7
-    }
-
-    return points
-
-  }, [])
-
   return (
+
     <points>
 
       <bufferGeometry>
+
         <bufferAttribute
           attach="attributes-position"
-          args={[positions, 3]}
+          args={[particlePositions, 3]}
         />
+
       </bufferGeometry>
 
       <pointsMaterial
@@ -72,47 +111,73 @@ function Particles() {
       />
 
     </points>
+
   )
 }
 
 
 // Main 3D universe
 
-function Universe({ reducedMotion, pointer }) {
+function Universe({ animationEnabled, pointer }) {
 
   const groupRef = useRef(null)
   const coreRef = useRef(null)
   const ringsRef = useRef(null)
 
+
   useFrame((_, delta) => {
 
-    if (reducedMotion) return
+    if (!animationEnabled) return
 
-    const smoothing = 1 - Math.exp(-5 * delta)
+
+    // Prevent large animation jumps after resuming
+
+    const safeDelta = Math.min(delta, 0.05)
+
+    const smoothing =
+      1 - Math.exp(-5 * safeDelta)
+
 
     if (groupRef.current) {
 
       groupRef.current.rotation.x +=
-        (pointer.current.y * 0.35 -
-          groupRef.current.rotation.x) * smoothing
+        (
+          pointer.current.y * 0.35 -
+          groupRef.current.rotation.x
+        ) * smoothing
 
       groupRef.current.rotation.y +=
-        (pointer.current.x * 0.45 -
-          groupRef.current.rotation.y) * smoothing
+        (
+          pointer.current.x * 0.45 -
+          groupRef.current.rotation.y
+        ) * smoothing
 
     }
+
 
     if (coreRef.current) {
-      coreRef.current.rotation.y += delta * 0.25
-      coreRef.current.rotation.x += delta * 0.1
+
+      coreRef.current.rotation.y +=
+        safeDelta * 0.25
+
+      coreRef.current.rotation.x +=
+        safeDelta * 0.1
+
     }
 
+
     if (ringsRef.current) {
-      ringsRef.current.rotation.y += delta * 0.12
-      ringsRef.current.rotation.z += delta * 0.08
+
+      ringsRef.current.rotation.y +=
+        safeDelta * 0.12
+
+      ringsRef.current.rotation.z +=
+        safeDelta * 0.08
+
     }
 
   })
+
 
   return (
 
@@ -121,7 +186,8 @@ function Universe({ reducedMotion, pointer }) {
       <Particles />
 
       <Float
-        speed={reducedMotion ? 0 : 1.5}
+        enabled={animationEnabled}
+        speed={1.5}
         rotationIntensity={0}
         floatIntensity={0.35}
       >
@@ -132,14 +198,16 @@ function Universe({ reducedMotion, pointer }) {
 
           <mesh>
 
-            <icosahedronGeometry args={[1.05, 4]} />
+            <icosahedronGeometry
+              args={[1.05, 4]}
+            />
 
             <MeshDistortMaterial
               color="#6366f1"
               emissive="#312e81"
               emissiveIntensity={0.5}
-              distort={reducedMotion ? 0 : 0.2}
-              speed={reducedMotion ? 0 : 1.8}
+              distort={0.2}
+              speed={animationEnabled ? 1.8 : 0}
               roughness={0.3}
               metalness={0.45}
             />
@@ -151,7 +219,9 @@ function Universe({ reducedMotion, pointer }) {
 
           <mesh>
 
-            <icosahedronGeometry args={[1.25, 1]} />
+            <icosahedronGeometry
+              args={[1.25, 1]}
+            />
 
             <meshBasicMaterial
               color="#22d3ee"
@@ -177,13 +247,21 @@ function Universe({ reducedMotion, pointer }) {
 
           <OrbitRing
             radius={1.85}
-            rotation={[0, Math.PI / 3, Math.PI / 4]}
+            rotation={[
+              0,
+              Math.PI / 3,
+              Math.PI / 4
+            ]}
             color="#22d3ee"
           />
 
           <OrbitRing
             radius={2}
-            rotation={[Math.PI / 4, Math.PI / 2, 0]}
+            rotation={[
+              Math.PI / 4,
+              Math.PI / 2,
+              0
+            ]}
             color="#818cf8"
           />
 
@@ -203,33 +281,68 @@ function DeveloperOrb() {
 
   const reducedMotion = useReducedMotion()
 
+  const orbRef = useRef(null)
+
   const pointer = useRef({ x: 0, y: 0 })
+
+
+  // Detect whether the orb is visible
+
+  const isInView = useInView(orbRef, {
+    amount: 0.1
+  })
+
+
+  const animationEnabled =
+    isInView && !reducedMotion
 
 
   function handlePointerMove(event) {
 
+    if (
+      !animationEnabled ||
+      event.pointerType !== 'mouse'
+    ) return
+
+
     const rect =
       event.currentTarget.getBoundingClientRect()
 
+
     pointer.current = {
-      x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
-      y: ((event.clientY - rect.top) / rect.height) * 2 - 1
+
+      x:
+        ((event.clientX - rect.left) /
+          rect.width) * 2 - 1,
+
+      y:
+        ((event.clientY - rect.top) /
+          rect.height) * 2 - 1
+
     }
 
   }
 
 
   function handlePointerLeave() {
+
     pointer.current = { x: 0, y: 0 }
+
   }
 
 
   return (
 
     <div
+
+      ref={orbRef}
+
       className="developer-orb"
+
       onPointerMove={handlePointerMove}
+
       onPointerLeave={handlePointerLeave}
+
       aria-hidden="true"
     >
 
@@ -239,14 +352,28 @@ function DeveloperOrb() {
       {/* Three.js canvas */}
 
       <Canvas
+
         camera={{
           position: [0, 0, 7],
           fov: 45
         }}
+
         dpr={[1, 1.5]}
-        frameloop={reducedMotion ? 'demand' : 'always'}
-        gl={{ alpha: true, antialias: true }}
-        fallback={<div className="universe-fallback" />}
+
+        frameloop={
+          animationEnabled
+            ? 'always'
+            : 'demand'
+        }
+
+        gl={{
+          alpha: true,
+          antialias: true
+        }}
+
+        fallback={
+          <div className="universe-fallback" />
+        }
       >
 
         <ambientLight intensity={1.2} />
@@ -264,7 +391,7 @@ function DeveloperOrb() {
         />
 
         <Universe
-          reducedMotion={reducedMotion}
+          animationEnabled={animationEnabled}
           pointer={pointer}
         />
 
@@ -274,7 +401,9 @@ function DeveloperOrb() {
       {/* Central coding icon */}
 
       <div className="universe-code">
+
         <Code2 size={58} strokeWidth={1.8} />
+
       </div>
 
 
@@ -283,18 +412,34 @@ function DeveloperOrb() {
       {technologies.map((tech, index) => (
 
         <motion.div
+
           key={tech.name}
+
           className={`universe-tech ${tech.className}`}
+
           animate={
-            reducedMotion
-              ? { y: 0 }
-              : { y: [0, -8, 0] }
+            animationEnabled
+              ? { y: [0, -8, 0] }
+              : { y: 0 }
           }
+
           transition={{
-            duration: 3 + index * 0.4,
-            repeat: reducedMotion ? 0 : Infinity,
+            duration:
+              animationEnabled
+                ? 3 + index * 0.4
+                : 0,
+
+            repeat:
+              animationEnabled
+                ? Infinity
+                : 0,
+
             ease: 'easeInOut',
-            delay: index * 0.3
+
+            delay:
+              animationEnabled
+                ? index * 0.3
+                : 0
           }}
         >
 
@@ -308,7 +453,9 @@ function DeveloperOrb() {
 
 
       <span className="universe-caption">
+
         DEVELOPER UNIVERSE
+
       </span>
 
     </div>

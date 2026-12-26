@@ -18,7 +18,7 @@ import {
 } from 'react-icons/fa'
 
 import './Footer.css'
-
+const year = new Date().getFullYear()
 
 // Quick navigation links
 
@@ -60,7 +60,7 @@ const socialLinks = [
 
 function Footer() {
 
-  const year = new Date().getFullYear()
+ 
 
   const reduceMotion = useReducedMotion()
 

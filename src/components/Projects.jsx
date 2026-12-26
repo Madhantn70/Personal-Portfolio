@@ -3,8 +3,8 @@ import { motion, useReducedMotion } from 'motion/react'
 
 import ProjectCard from './ProjectCard.jsx'
 
-import aquaFeedImage from '../assets/aquafeed.png'
-import maddyCafeImage from '../assets/Maddy-cafe.png'
+import aquaFeedImage from '../assets/aquafeed.webp'
+import maddyCafeImage from '../assets/Maddy-cafe.webp'
 
 import './Projects.css'
 

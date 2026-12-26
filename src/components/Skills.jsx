@@ -1,16 +1,13 @@
 
-import { motion, useReducedMotion } from 'motion/react'
-
 import {
   Monitor,
   Terminal,
-  Database,
   Network,
   Wrench,
   BookOpen,
   Server
 } from 'lucide-react'
-
+import { motion, useReducedMotion } from 'motion/react'
 import {
   SiHtml5,
   SiJavascript,

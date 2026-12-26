@@ -1,3 +1,4 @@
+
 import Navbar from './components/navbar.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
@@ -10,13 +11,26 @@ import Footer from './components/Footer.jsx'
 function App() {
   return (
     <>
+      <a
+        className="skip-link"
+        href="#main-content"
+      >
+        Skip to main content
+      </a>
+
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Contact />
+
+      <main id="main-content" tabIndex={-1}>
+
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Contact />
+
+      </main>
+
       <Footer />
     </>
   )

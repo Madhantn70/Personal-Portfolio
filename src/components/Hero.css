@@ -704,3 +704,165 @@
   }
 
 }
+
+/* =================================
+   DEVELOPER ORB LOADING FALLBACK
+================================= */
+
+.orb-fallback {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 540px;
+  height: 500px;
+
+  margin: 0 auto;
+}
+
+
+/* Background glow */
+
+.orb-fallback-glow {
+  position: absolute;
+
+  width: 65%;
+  aspect-ratio: 1;
+
+  background: radial-gradient(
+    circle,
+    rgba(129, 140, 248, 0.2),
+    rgba(34, 211, 238, 0.06),
+    transparent 70%
+  );
+
+  filter: blur(20px);
+
+  pointer-events: none;
+}
+
+
+/* Animated loading ring */
+
+.orb-fallback-ring {
+  position: absolute;
+
+  width: 52%;
+  aspect-ratio: 1;
+
+  border: 1px solid
+    rgba(129, 140, 248, 0.2);
+
+  border-top-color: #818cf8;
+  border-right-color: #22d3ee;
+
+  border-radius: 50%;
+
+  animation: orb-loading-spin 4s linear infinite;
+}
+
+
+/* Central developer icon */
+
+.orb-fallback-core {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 110px;
+  height: 110px;
+
+  background: rgba(129, 140, 248, 0.08);
+
+  border: 1px solid
+    rgba(129, 140, 248, 0.3);
+
+  border-radius: 50%;
+
+  color: #a5b4fc;
+
+  box-shadow:
+    0 0 45px rgba(129, 140, 248, 0.15);
+
+  animation: orb-loading-pulse 2s ease-in-out infinite;
+}
+
+
+.orb-fallback-label {
+  position: absolute;
+
+  bottom: 15px;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+
+/* Loading animations */
+
+@keyframes orb-loading-spin {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@keyframes orb-loading-pulse {
+
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+  .orb-fallback {
+    max-width: 340px;
+    height: 340px;
+  }
+
+  .orb-fallback-core {
+    width: 85px;
+    height: 85px;
+  }
+
+  .orb-fallback-core svg {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .orb-fallback-ring,
+  .orb-fallback-core {
+    animation: none;
+  }
+}
