@@ -23,7 +23,7 @@ import {
   Check
 } from 'lucide-react'
 
-import './Contact.css'
+import './contact.css'
 
 
 const initialForm = {
