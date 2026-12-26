@@ -1,5 +1,10 @@
 
-import { lazy, Suspense, useRef } from 'react'
+import {
+  lazy,
+  Suspense,
+  useRef,
+  useSyncExternalStore
+} from 'react'
 
 import {
   motion,
@@ -17,6 +22,8 @@ import {
 
 import { FaGithub } from 'react-icons/fa'
 
+import MobileOrb from './MobileOrb.jsx'
+
 import './Hero.css'
 
 
@@ -27,13 +34,33 @@ const DeveloperOrb = lazy(
 )
 
 
+// Adaptive rendering - screen size detection
+
+const mobileQuery = '(max-width: 900px)'
+
+function subscribeToScreenSize(callback) {
+
+  const media = window.matchMedia(mobileQuery)
+
+  media.addEventListener('change', callback)
+
+  return () => {
+    media.removeEventListener('change', callback)
+  }
+}
+
+function getScreenSize() {
+  return window.matchMedia(mobileQuery).matches
+}
+
+
 // Lightweight loading placeholder
 
 function OrbFallback() {
 
   return (
 
-    <div className="orb-fallback">
+    <div className="orb-fallback" aria-hidden="true">
 
       <div className="orb-fallback-glow" />
 
@@ -41,7 +68,11 @@ function OrbFallback() {
 
       <div className="orb-fallback-core">
 
-        <Code2 size={48} strokeWidth={1.5} />
+        <Code2
+          size={48}
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
 
       </div>
 
@@ -55,15 +86,29 @@ function OrbFallback() {
 }
 
 
+// Main Hero component
+
 function Hero() {
 
   const reduceMotion = useReducedMotion()
+
   const orbRef = useRef(null)
 
-const shouldLoadOrb = useInView(orbRef, {
-  once: true,
-  amount: 0.1
-})
+
+  // Detect mobile and tablet screens
+
+  const isMobile = useSyncExternalStore(
+    subscribeToScreenSize,
+    getScreenSize
+  )
+
+
+  // Load desktop 3D only when visible
+
+  const shouldLoadOrb = useInView(orbRef, {
+    once: true,
+    amount: 0.1
+  })
 
 
   // Parent animation
@@ -192,7 +237,7 @@ const shouldLoadOrb = useInView(orbRef, {
             variants={itemVariants}
           >
 
-            <Code2 size={21} />
+            <Code2 size={21} aria-hidden="true" />
 
             Aspiring Full Stack Developer
 
@@ -254,7 +299,10 @@ const shouldLoadOrb = useInView(orbRef, {
 
               Explore my work
 
-              <ArrowUpRight size={19} />
+              <ArrowUpRight
+                size={19}
+                aria-hidden="true"
+              />
 
             </motion.a>
 
@@ -280,7 +328,10 @@ const shouldLoadOrb = useInView(orbRef, {
               }
             >
 
-              <Download size={18} />
+              <Download
+                size={18}
+                aria-hidden="true"
+              />
 
               Resume
 
@@ -320,10 +371,10 @@ const shouldLoadOrb = useInView(orbRef, {
             >
 
               <FaGithub
-  size={21}
-  aria-hidden="true"
-  focusable="false"
-/>
+                size={21}
+                aria-hidden="true"
+                focusable="false"
+              />
 
             </motion.a>
 
@@ -347,7 +398,7 @@ const shouldLoadOrb = useInView(orbRef, {
               }
             >
 
-              <Mail size={21} />
+              <Mail size={21} aria-hidden="true" />
 
             </motion.a>
 
@@ -365,53 +416,65 @@ const shouldLoadOrb = useInView(orbRef, {
         </motion.div>
 
 
- 
-{/* RIGHT SIDE - DEVELOPER ORB */}
+        {/* RIGHT SIDE - ADAPTIVE DEVELOPER ORB */}
 
-<motion.div
-  ref={orbRef}
-  className="hero-visual"
+        <motion.div
 
-  initial={
-    reduceMotion
-      ? false
-      : { opacity: 0, scale: 0.85 }
-  }
+          ref={orbRef}
 
-  animate={{
-    opacity: 1,
-    scale: 1
-  }}
+          className="hero-visual"
 
-  transition={{
-    duration: reduceMotion ? 0 : 1,
-    delay: reduceMotion ? 0 : 0.4
-  }}
+          initial={
+            reduceMotion
+              ? false
+              : { opacity: 0, scale: 0.85 }
+          }
 
-  aria-hidden="true"
->
+          animate={{
+            opacity: 1,
+            scale: 1
+          }}
 
-  {shouldLoadOrb ? (
+          transition={{
+            duration: reduceMotion ? 0 : 1,
+            delay: reduceMotion ? 0 : 0.4
+          }}
 
-    <Suspense fallback={<OrbFallback />}>
+          aria-hidden="true"
+        >
 
-      <DeveloperOrb />
+          {isMobile ? (
 
-    </Suspense>
+            /* Lightweight CSS orb for mobile */
 
-  ) : (
+            <MobileOrb />
 
-    <OrbFallback />
+          ) : shouldLoadOrb ? (
 
-  )}
+            /* Interactive 3D orb for desktop */
 
-    </motion.div>
+            <Suspense fallback={<OrbFallback />}>
 
-  </div>
+              <DeveloperOrb />
 
-  {/* Scroll indicator */}
+            </Suspense>
 
-  <motion.a
+          ) : (
+
+            /* Placeholder before desktop orb is visible */
+
+            <OrbFallback />
+
+          )}
+
+        </motion.div>
+
+      </div>
+
+
+      {/* Scroll indicator */}
+
+      <motion.a
 
         href="#about"
 
@@ -443,11 +506,15 @@ const shouldLoadOrb = useInView(orbRef, {
 
           transition={{
             duration: 1.5,
-            repeat: reduceMotion ? 0 : Infinity
+            repeat: reduceMotion ? 0 : Infinity,
+            ease: 'easeInOut'
           }}
         >
 
-          <ChevronsDown size={22} />
+          <ChevronsDown
+            size={22}
+            aria-hidden="true"
+          />
 
         </motion.div>
 

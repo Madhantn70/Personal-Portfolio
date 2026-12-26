@@ -1,0 +1,245 @@
+
+.mobile-orb {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 420px;
+  height: 420px;
+  margin: 0 auto;
+}
+
+/* Background glow */
+
+.mobile-orb-glow {
+  position: absolute;
+  inset: 5%;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.22),
+    rgba(34, 211, 238, 0.06) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Central sphere */
+
+.mobile-orb-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42%;
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #818cf8,
+    #4338ca 35%,
+    #172554 65%,
+    #080b12 100%
+  );
+
+  border: 1px solid #818cf8;
+
+  box-shadow:
+    0 0 35px rgba(99, 102, 241, 0.35),
+    inset 0 0 25px rgba(34, 211, 238, 0.15);
+
+  color: #67e8f9;
+  z-index: 2;
+}
+
+.mobile-orb-core svg {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 8px #22d3ee);
+}
+
+/* Sphere grid */
+
+.mobile-orb-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 18px,
+      rgba(129, 140, 248, 0.18) 18px 19px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 18px,
+      rgba(34, 211, 238, 0.15) 18px 19px
+    );
+
+  animation: mobile-grid-rotate 24s linear infinite;
+}
+
+/* Orbital rings */
+
+.mobile-orb-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 82%;
+  height: 28%;
+  border: 1px solid #818cf8;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mobile-orb-ring.ring-one {
+  --ring-angle: 35deg;
+  animation: mobile-orbit 16s linear infinite;
+}
+
+.mobile-orb-ring.ring-two {
+  --ring-angle: -35deg;
+  border-color: #22d3ee;
+  animation: mobile-orbit 22s linear infinite reverse;
+}
+
+.mobile-orb-ring.ring-three {
+  --ring-angle: 90deg;
+  opacity: 0.5;
+  animation: mobile-orbit 28s linear infinite;
+}
+
+/* Floating technology labels */
+
+.mobile-orb-tech {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  width: max-content;
+  padding: 9px 12px;
+
+  background: rgba(17, 24, 39, 0.95);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  border-radius: 9px;
+
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  animation: mobile-tech-float 4s ease-in-out infinite;
+  z-index: 3;
+}
+
+.mobile-orb-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
+}
+
+.mobile-orb-html {
+  top: 18%;
+  left: 5%;
+}
+
+.mobile-orb-css {
+  top: 25%;
+  right: 3%;
+}
+
+.mobile-orb-javascript {
+  bottom: 21%;
+  left: 0;
+}
+
+.mobile-orb-python {
+  bottom: 17%;
+  right: 5%;
+}
+
+.mobile-orb-caption {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  color: #94a3b8;
+  font-size: 9px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Animations */
+
+@keyframes mobile-orbit {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(var(--ring-angle));
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(calc(var(--ring-angle) + 360deg));
+  }
+}
+
+@keyframes mobile-grid-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mobile-tech-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Mobile sizing */
+
+@media (max-width: 480px) {
+  .mobile-orb {
+    max-width: 340px;
+    height: 340px;
+  }
+
+  .mobile-orb-tech {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
+  .mobile-orb-core svg {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-orb * {
+    animation: none !important;
+  }
+
+  .mobile-orb-ring {
+    transform:
+      translate(-50%, -50%)
+      rotate(var(--ring-angle));
+  }
+}
